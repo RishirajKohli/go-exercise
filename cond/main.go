@@ -6,6 +6,7 @@ import (
 	"time"
 )
 
+// the main go routine adds two items to a queue and then waits until a signal is recieved (upon receiving which it attempts to add new items to the queue)
 func main() {
 	c := sync.NewCond(&sync.Mutex{})
 	queue := make([]interface{}, 0, 10)
